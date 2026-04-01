@@ -34,31 +34,30 @@ int Playing_The_Game()
 
         if(No_of_move%2!=0)
         {
-            rerun_X:
-            printf("X Enter your choice:");
-            scanf("%d",&choice);
-            if(choice<0||choice>9)
+            do
             {
-                goto rerun_X;
+                do
+                {
+                    printf("X Enter your choice:");
+                    scanf("%d",&choice);
+                } 
+                while (choice<0||choice>9);
             }
-            else
-            {
-                Board[(choice-1)/3][(choice-1)%3]='X';
-            }
+            while(Board[(choice-1)/3][(choice-1)%3]=='X'||Board[(choice-1)/3][(choice-1)%3]=='O');
+            Board[(choice-1)/3][(choice-1)%3]='X';
         }
         else
         {
-            rerun_O:
-            printf("O Enter your choice:");
-            scanf("%d",&choice);
-                  if(0>choice>9)
+            do
             {
-                goto rerun_O;
-            }
-            else
-            {
-                Board[(choice-1)/3][(choice-1)%3]='O';
-            }
+                do
+                {
+                    printf("O Enter your choice:");
+                    scanf("%d",&choice);
+                }
+                while (choice<0||choice>9);
+            } while (Board[(choice-1)/3][(choice-1)%3]=='X'||Board[(choice-1)/3][(choice-1)%3]=='O');
+            Board[(choice-1)/3][(choice-1)%3]='O';
         }
         No_of_move++;
         
@@ -121,7 +120,7 @@ int Playing_The_Game()
 
             /*Diagonal checking*/
 
-            if(Board[0][0]==Board[1][1]&&Board[1][1]==Board[2][2])
+            if(Board[0][0]==Board[1][1]&&Board[1][1]==Board[2][2]||Board[0][2]==Board[1][1]&&Board[1][1]==Board[2][0])
             {
                  if(Board[0][i]=='X')
                 {
